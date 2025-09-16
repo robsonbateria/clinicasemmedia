@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App de Agendamento</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .header {
+            background-color: #25223a;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+            position: relative;        }
+        .header img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            position: absolute;
+            top: 15px;
+            left: 20px;        }
+        .header h1 {
+    font-size: 18px;margin: 0;    }
+ .header p {margin: 5px 0 0;
+            font-size: 14px;
+        }
+
+        .search-bar {
+            display: flex;
+            margin: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            outline: none;
+        }
+
+        .search-bar button {
+            background-color:#25223a;
+            border: none;
+            color: #fff;
+            padding: 10px 15px;
+            cursor: pointer;
+        }
+
+        .categories {
+            padding: 20px;
+        }
+
+        .categories h2 {
+            margin-bottom: 10px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+        }
+
+        .category {
+            text-align: center;
+            padding: 15px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            cursor: pointer;/* mostra a mãozinha */
+            transition: background-color 0.3s, color 0.3s;
+           
+        }
+
+        .category a, footer a {
+  display: block;         /* faz o link ocupar a caixa inteira */
+  text-decoration: none;  /* remove o sublinhado */
+  color: inherit;         /* herda a cor do pai (.category) */
+}
+.category:hover {
+  background-color: #6a5acd; /* muda a cor de fundo */
+  color: white;              /* muda a cor do texto */
+}
+        .category img {
+            width: 40px;
+            height: 40px;
+        }
+
+        .category p {
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        .doctors {
+            padding: 20px;
+        }
+
+        .doctors h2 {
+            margin-bottom: 10px;
+        }
+
+        .doctor {
+            display: flex;
+            align-items: center;
+            background-color: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .doctor img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+        }
+
+        .doctor-info {
+            flex: 1;
+        }
+
+        .doctor-info h3 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .doctor-info p {
+            margin: 5px 0;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .footer {
+            background-color: #c1c0cc;
+            color: #cd1e1e;
+            padding: 10px;
+            display: flex;
+            justify-content: space-around;
+            position: fixed;
+            bottom: 0;
+            width: 100%;   }
+        .footer div {text-align: center;
+        }
+        .footer div img {
+            width: 24px;
+            height: 24px;
+        }
+
+        @media (max-width: 600px) {
+            
+
+           
+        }
+
+        img{
+            max-width: 30px;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="iconUser.png" alt="User">
+        <h1>Bem Vindo...</h1>
+        <p>Robson Reis</p>
+    </div>
+
+    <div class="search-bar">
+        <input type="text" placeholder="Pesquisar clínicas">
+        <button>🔍</button>
+    </div>
+
+    <div class="categories">
+        <h2>Categorias</h2>
+        <div class="category-grid">
+            <div class="category"> <a href="consultas.html">
+                <img src="iconConsultas.png" alt="Consultas">
+                <p>Consultas</p></a>
+                
+            </div>
+            <div class="category">
+                <img src="iconDentista.png" alt="Dentistas">
+                <p>Dentistas</p>
+            </div>
+            <div class="category">
+                <img src="iconCardiologista.png" alt="Cardiologia">
+                <p>Cardiologia</p>
+            </div>
+            <div class="category">
+                <img src="iconHospital.png" alt="Hospital">
+                <p>Hospital</p>
+            </div>
+            <div class="category">
+                <img src="iconEmergencia.png" alt="Emergência">
+                <p>Emergência</p>
+            </div>
+            <div class="category">
+                <img src="iconExames.png" alt="Exames">
+                <p>Exames</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="doctors">
+        <h2>Alguns Doutores</h2>
+        <div class="doctor">
+            <img src="medico.png" alt="Dr. Marcia Pacheco">
+            <div class="doctor-info">
+                <h3>dr. Marcia Pacheco</h3>
+                <p>Consultas - Clínica Geral</p>
+            </div>
+        </div>
+		
+        <div class="doctor">
+            <img src="medica.png" alt="Dr. Roberto Fagundes">
+            <div class="doctor-info">
+                <h3>dr. Roberto Fagundes</h3>
+                <p>Consultas - Cardiologia</p>
+            </div>
+        </div>
+    </div>
+	
+	<br><br>
+
+    <div class="footer">
+        <div><a href="index.html">
+            <img src="iconHome.png" alt="Home">
+            <p>Home</p></a>
+        </div>
+        <div>
+            <img src="iconDoutores.png" alt="Doutores">
+            <p>Doutores</p>
+        </div>
+        <div>
+            <img src="iconAgenda.png" alt="Agendamentos">
+            <p>Agendar</p>
+        </div>
+        <div>
+            <img src="iconUser2.png" alt="Perfil">
+            <p>Perfil</p>
+        </div>
+    </div>
+</body>
+</html>
